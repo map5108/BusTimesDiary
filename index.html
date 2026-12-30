@@ -1109,9 +1109,9 @@
         <div class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3 space-y-1">
           <p class="font-bold text-indigo-900">3. 怎麼查看、編輯與精選日記？</p>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>純查看預覽</strong>：在「<strong>3. 搭車日記</strong>」點擊任一張卡片空白處，會直接打開該筆總表與 PTT 輸出（按 <code>✕</code> 關閉會留在搭車日記，不會啟動紀實；點擊任一站才會跳回編輯）。</li>
+            <li><strong>卡片點擊與私人筆記</strong>：在「<strong>3. 搭車日記</strong>」點擊卡片空白處會開啟「1. 查看 / 編輯記錄」；點擊<strong>公開心得</strong>或<strong>私人筆記</strong>區塊則直接開啟「2. 心得 & PTT 輸出」。<strong>私人筆記</strong>只保存在搭車日記與試算表，不會輸出到 PTT。</li>
             <li><strong>精選與篩選</strong>：每張卡片「查看 PTT」左邊有 <strong>☆ / ★ 精選星星</strong>，上方可用月份、關鍵字與 <strong>☆ 只看精選</strong> 篩選，並可點 <strong>繼續紀實</strong> 或 <strong>載入編輯</strong>。</li>
-            <li><strong>刪除與軟刪除</strong>：刪除紀錄會移除本機卡片，並在試算表 K 欄註記 <strong>已刪除</strong>（還原時不會再顯示）；若要永久刪除，請直接到試算表手動刪除該列。</li>
+            <li><strong>刪除、救回誤刪與永久刪除</strong>：刪除紀錄會移除本機卡片，並在試算表 K 欄註記 <strong>已刪除</strong>（還原時不會再顯示）。若想救回誤刪的紀實，只要到 Google 試算表把該列 K 欄的「已刪除」文字清掉（若使用舊版 Apps Script，需同步把 L 欄 JSON 內的 <code>"isDeleted":true</code> 改為 <code>false</code>），再回 App 按「<strong>從雲端還原</strong>」即可救回；若要永久刪除，請直接到試算表手動刪除該列。</li>
           </ul>
         </div>
 
@@ -5582,8 +5582,8 @@ function doGet(e) {
           if (obj && obj.id && Array.isArray(obj.stops)) {
             const jVal = String(values[i][9] || '');
             const kVal = String(values[i][10] || '');
-            if (jVal.includes('精選') || jVal.includes('★')) obj.isFeatured = true;
-            if (kVal.includes('刪除')) obj.isDeleted = true;
+            obj.isFeatured = jVal.includes('精選') || jVal.includes('★');
+            obj.isDeleted = kVal.includes('刪除');
             trips.push(obj);
           }
         } catch (_) {}
@@ -5804,9 +5804,14 @@ function doPost(e) {
             await diaryPut(item);
           } else {
             const localItem = existingMap.get(item.id);
+            const featuredChanged = !!item.isFeatured !== !!localItem.isFeatured;
             if ((item.savedAt || 0) > (localItem.savedAt || 0)) {
               updated++;
               await diaryPut(item);
+            } else if (featuredChanged) {
+              localItem.isFeatured = !!item.isFeatured;
+              updated++;
+              await diaryPut(localItem);
             }
           }
         }
