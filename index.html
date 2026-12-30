@@ -2383,12 +2383,35 @@
       }, 500);
     }
 
-    function scheduleCloudAutoPush(entry) {
+    const pendingCloudPushMap = new Map();
+
+    async function flushPendingCloudPushQueue() {
+      if (!pendingCloudPushMap.size) return;
+      const entries = Array.from(pendingCloudPushMap.values());
+      pendingCloudPushMap.clear();
+      for (const item of entries) {
+        if (item && item.id) {
+          await pushSingleTripToCloud(item, { silent: true });
+        }
+      }
+    }
+
+    function scheduleCloudAutoPush(entry, { immediate = false } = {}) {
       if (typeof isCloudSyncAutoEnabled !== 'function' || !isCloudSyncAutoEnabled()) return;
       if (!entry || !entry.id) return;
+      pendingCloudPushMap.set(entry.id, entry);
+      if (immediate) {
+        if (cloudAutoPushTimer) {
+          clearTimeout(cloudAutoPushTimer);
+          cloudAutoPushTimer = null;
+        }
+        flushPendingCloudPushQueue();
+        return;
+      }
       if (cloudAutoPushTimer) clearTimeout(cloudAutoPushTimer);
       cloudAutoPushTimer = setTimeout(() => {
-        pushSingleTripToCloud(entry, { silent: true });
+        cloudAutoPushTimer = null;
+        flushPendingCloudPushQueue();
       }, 600000); // 10 minutes idle debounce
     }
 
@@ -4805,7 +4828,7 @@
       };
     }
 
-    async function saveCurrentTripToDiary({ silent = false, forceNew = false } = {}) {
+    async function saveCurrentTripToDiary({ silent = false, forceNew = false, immediateCloud = false } = {}) {
       if (!recState.stops.length) return;
       const entry = buildDiarySnapshot(forceNew);
       await diaryPut(entry);
@@ -4819,7 +4842,7 @@
       if (!silent) {
         showToast(`已存入搭車日記：${entry.date} ${entry.routeName}`);
       }
-      scheduleCloudAutoPush(entry);
+      scheduleCloudAutoPush(entry, { immediate: immediateCloud });
     }
 
     function escapeHtmlDiary(str) {
@@ -5155,10 +5178,7 @@
               clearTimeout(diaryAutoSaveTimer);
               diaryAutoSaveTimer = null;
             }
-            if (typeof cloudAutoPushTimer !== 'undefined' && cloudAutoPushTimer) {
-              clearTimeout(cloudAutoPushTimer);
-              cloudAutoPushTimer = null;
-            }
+            if (typeof pendingCloudPushMap !== 'undefined') pendingCloudPushMap.delete(id);
             recState.diaryEntryId = '';
             recState.isRecordingActive = false;
             recState.routeName = '';
@@ -5651,7 +5671,7 @@ function doPost(e) {
           diaryAutoSaveTimer = null;
         }
         if (hasAnyTripActivity()) {
-          await saveCurrentTripToDiary({ silent: true });
+          await saveCurrentTripToDiary({ silent: true, immediateCloud: true });
         } else {
           safeStorageSet('tdx_bus_recorder_v1', JSON.stringify(recState));
         }
