@@ -155,12 +155,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
             <div class="sm:col-span-8">
               <label for="routeInput" class="block text-xs font-semibold text-slate-700 mb-1.5">公車路線名稱（RouteName）</label>
-              <input id="routeInput" type="text" placeholder="例如 307、263、紅56，或公路客運 1819、9028" value="" class="w-full h-11 px-3.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" />
+              <input id="routeInput" type="text" placeholder="例如 307" value="" class="w-full h-11 px-3.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" />
               <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                 <button type="button" data-route-suffix="副" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">副</button>
                 <button type="button" data-route-suffix="區" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">區</button>
                 <button type="button" data-route-suffix="直" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">直</button>
-                <button type="button" data-route-suffix="跳蛙" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">跳蛙</button>
               </div>
             </div>
             <div class="sm:col-span-4 sm:pt-6">
@@ -181,6 +180,12 @@
             <span>優先精確比對路線名稱</span>
           </label>
           <button id="openCustomImportBtn" type="button" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold border border-teal-200 transition">自行匯入 / 不匯入（出國用）</button>
+        </div>
+
+        <!-- Matched Route Variants Selector (shown directly below 優先精確比對路線名稱) -->
+        <div id="routeVariantBar" class="hidden flex flex-wrap items-center gap-1.5 pt-1">
+          <span class="text-xs text-slate-500 mr-1">相符路線：</span>
+          <div id="routeVariantChips" class="flex flex-wrap gap-1.5"></div>
         </div>
       </form>
 
@@ -268,11 +273,7 @@
           </div>
         </div>
 
-        <!-- Matched Route Variants Selector (shown when >1 route name matches) -->
-        <div id="routeVariantBar" class="hidden flex flex-wrap items-center gap-1.5 pt-1">
-          <span class="text-xs text-slate-500 mr-1">相符路線：</span>
-          <div id="routeVariantChips" class="flex flex-wrap gap-1.5"></div>
-        </div>
+
 
         <!-- Direction Tabs & Filter Bar -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
@@ -368,13 +369,16 @@
           <button id="toggleMetaBtn" type="button" class="col-span-3 h-9 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-semibold flex items-center justify-center gap-1 transition">
             <span id="metaBtnIcon">⚙</span><span id="metaBtnLabel" class="truncate">基本資料</span>
           </button>
-          <button id="openAppendStopsBtn" type="button" class="col-span-3 h-9 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[11px] font-semibold flex items-center justify-center gap-1 transition">
-            <span>＋</span><span class="truncate">追加站名</span>
+          <button id="openAppendStopsBtn" type="button" class="col-span-2 h-9 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[11px] font-semibold flex items-center justify-center gap-0.5 transition">
+            <span>＋</span><span class="truncate">追加</span>
+          </button>
+          <button id="openCommentModalBtn" type="button" class="col-span-3 h-9 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 text-[11px] font-semibold flex items-center justify-center gap-1 transition">
+            <span>✎</span><span class="truncate">寫心得</span>
           </button>
           <button id="toggleCheckpointPanelBtn" type="button" class="hidden"></button>
-          <button id="openTableModalBtn" type="button" class="col-span-6 h-9 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-sm transition px-2">
-            <span class="truncate">查看/編輯/輸出記錄</span>
-            <span id="statRecordedCount" class="px-1.5 py-0.5 rounded bg-emerald-700/90 text-[10px] font-mono shrink-0">0/0</span>
+          <button id="openTableModalBtn" type="button" class="col-span-4 h-9 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1 shadow-sm transition px-1.5">
+            <span class="truncate">查看/編輯紀錄</span>
+            <span id="statRecordedCount" class="px-1 py-0.5 rounded bg-emerald-700/90 text-[10px] font-mono shrink-0">0/0</span>
           </button>
         </div>
         <!-- Live Metadata Status Banner (Clickable Shortcut) -->
@@ -460,7 +464,7 @@
               ‹ 上一站
             </button>
             <button id="openTimeEditBtn" type="button" class="col-span-3 h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs flex flex-col items-center justify-center leading-tight transition">
-              <span>微調時間</span>
+              <span>編輯時間</span>
               <span class="text-[10px] text-slate-400">修改/miss</span>
             </button>
             <button id="nextStopBtn" type="button" class="col-span-6 h-14 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition disabled:opacity-40">
@@ -807,7 +811,7 @@
             <p class="text-xs text-slate-500">這是本趟第一次記錄上下車人數，可直接設定或快填：</p>
           </div>
 
-          <button id="promptInitZeroBtn" type="button" class="w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">車內設為 0 人（直接繼續）</button>
+          <button id="promptInitZeroBtn" type="button" class="hidden"></button>
 
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
             <p class="text-xs font-bold text-slate-700">直接設定上車前人數</p>
@@ -816,7 +820,7 @@
               <input id="promptInitInput" type="number" min="0" value="0" class="w-20 h-10 text-center text-lg font-bold font-mono rounded-xl border border-slate-300 bg-white" />
               <button id="promptInitPlusBtn" type="button" class="w-10 h-10 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-700 text-lg active:scale-95">＋</button>
             </div>
-            <button id="promptInitApplyBtn" type="button" class="w-full h-9 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition">套用人數並繼續</button>
+            <button id="promptInitApplyBtn" type="button" class="w-full h-9 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition">套用人數</button>
           </div>
 
           <div class="rounded-xl bg-sky-50/80 border border-sky-200 p-3 space-y-2">
@@ -862,7 +866,7 @@
               <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
               <span id="cloudStatusBtnLabel">雲端同步</span>
             </button>
-            <button id="exportDiaryJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">匯出備份 (.json)</button>
+            <button id="exportDiaryJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">匯出備份 (.json)</button>
             <button id="importDiaryJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition">匯入備份 (.json)</button>
             <input id="importDiaryFileInput" type="file" accept=".json,application/json" class="hidden" />
           </div>
@@ -933,8 +937,8 @@
         <div id="diaryStatsBar" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
           <span>共 <strong id="diaryTotalCount" class="text-slate-800">0</strong> 趟紀錄</span>
           <span id="diaryFilteredWrap" class="hidden">篩選結果 <strong id="diaryFilteredCount" class="text-indigo-700">0</strong> 趟</span>
-          <span>累計記錄 <strong id="diaryTotalStops" class="text-slate-800">0</strong> 站</span>
           <span>累計紀實時間 <strong id="diaryTotalDuration" class="text-slate-800">0 小時 0 分鐘</strong></span>
+          <span>累計記錄 <strong id="diaryTotalStops" class="text-slate-800">0</strong> 站</span>
         </div>
       </section>
 
@@ -1020,8 +1024,12 @@
               <button id="exportJumpPaxBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-200/80 hover:bg-rose-300/80 text-rose-950 font-semibold text-[11px] shrink-0">去校正</button>
             </div>
             <div>
-              <label for="recCommentInput" class="block text-xs font-semibold text-slate-700 mb-1">整趟心得 / 補充紀錄（會附在輸出文字底部）</label>
+              <label for="recCommentInput" class="block text-xs font-semibold text-slate-700 mb-1">公開心得（會附在 PTT 輸出文字底部）</label>
               <textarea id="recCommentInput" rows="3" placeholder="寫下搭車心得、駕駛風格、路況或建議..." class="w-full p-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 leading-relaxed"></textarea>
+            </div>
+            <div>
+              <label for="recPrivateNoteInput" class="block text-xs font-semibold text-stone-600 mb-1">私人筆記（僅存搭車日記，不會輸出到 PTT）</label>
+              <textarea id="recPrivateNoteInput" rows="2" placeholder="寫下只有自己看的備註、回憶或待確認事項..." class="w-full p-2.5 text-xs sm:text-sm rounded-xl border border-stone-200 bg-stone-50/60 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-400"></textarea>
             </div>
             <div class="space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1042,6 +1050,35 @@
       </div>
   </main>
 
+  <!-- Write Comment Modal (Public Commentary + Private Note) -->
+  <div id="commentModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <h3 class="text-sm font-bold text-slate-900">寫心得 & 私人筆記</h3>
+        <button id="closeCommentModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-base">✕</button>
+      </div>
+      <div class="p-4 space-y-3.5 overflow-y-auto flex-1">
+        <div class="space-y-1.5">
+          <label for="modalPublicCommentInput" class="flex items-center justify-between text-xs font-bold text-slate-800">
+            <span>公開心得</span>
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">會附在 PTT 文末</span>
+          </label>
+          <textarea id="modalPublicCommentInput" rows="5" placeholder="寫下搭乘體驗、路況觀察等（會自動附在 PTT 輸出格式底部）..." class="w-full p-2.5 text-xs leading-relaxed rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
+        </div>
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+          <label for="modalPrivateNoteInput" class="flex items-center justify-between text-xs font-bold text-stone-700">
+            <span>私人筆記</span>
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200">僅存日記・不會輸出到 PTT</span>
+          </label>
+          <textarea id="modalPrivateNoteInput" rows="4" placeholder="寫下只有自己看的備註、回憶或待確認事項（不會出現在 PTT 輸出）..." class="w-full p-2.5 text-xs leading-relaxed rounded-xl border border-stone-200 bg-stone-50/60 focus:outline-none focus:ring-2 focus:ring-stone-400 resize-y"></textarea>
+        </div>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-100 flex justify-end shrink-0">
+        <button id="doneCommentModalBtn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition">完成並儲存</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Help Guide Modal -->
   <div id="helpGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden fade-in">
@@ -1055,35 +1092,34 @@
       <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1 text-xs leading-relaxed text-slate-700">
         <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3 space-y-1">
           <p class="font-bold text-sky-900">1. 怎麼開始紀實？</p>
-          <p>在「<strong>1. 站名查詢</strong>」選擇縣市或公路客運、輸入路線名稱（可搭配下方 <span class="px-1 bg-white rounded border border-sky-200">副</span> <span class="px-1 bg-white rounded border border-sky-200">區</span> <span class="px-1 bg-white rounded border border-sky-200">直</span> <span class="px-1 bg-white rounded border border-sky-200">跳蛙</span>），查詢後點擊 <strong>「以此路線開始紀實」</strong> 或任一站的 <strong>「從這站開始」</strong>。</p>
-          <p class="text-[11px] text-sky-800/90">出國或查無站序時，可點查詢列右下角 <strong>「自行匯入 / 不匯入」</strong> 貼上自訂站名或空白自由記錄。</p>
+          <p>在「<strong>1. 站名查詢</strong>」直接點選 <strong>公路客運</strong> 或 22 縣市按鈕，輸入路線名稱（可搭配 <span class="px-1 bg-white rounded border border-sky-200">副</span> <span class="px-1 bg-white rounded border border-sky-200">區</span> <span class="px-1 bg-white rounded border border-sky-200">直</span>，臺北市 19 條幹線也可直接打舊編號／數字如 <code>263</code>、<code>232副</code>、<code>紅32</code>）。查詢後可點 <strong>☆ 常用</strong> 收藏路線，再點 <strong>「以此路線開始紀實」</strong> 或任一站的 <strong>「從這站開始」</strong>。</p>
+          <p class="text-[11px] text-sky-800/90">取消勾選「優先精確比對路線名稱」後，相符路線會直接展開在勾選框下方。出國或查無站序時，可點 <strong>「自行匯入 / 不匯入」</strong>（紀實中也能點工具列 <strong>＋ 追加站名</strong> 補齊後續站點）。</p>
         </div>
 
         <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-3 space-y-1">
           <p class="font-bold text-emerald-900">2. 怎麼記錄與「結束」紀實？</p>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>時間與人數</strong>：右手拇指直接按 <strong>到站</strong>／<strong>離站 / 開</strong>、上／下車 <strong>+1</strong>（末站可按 <strong>全部下車</strong>）。漏記站點請進「微調時間」按 <strong>漏記 miss</strong>。</li>
-            <li><strong>基本資料</strong>：點上方 <strong>基本資料</strong> 填寫業者、車號、票價、天氣（含颱風警報）、連假備註與班次備註（平日／假日、頭末班、加班車），可自動套用至路線名與表定發車。</li>
-            <li><strong>交流道／臨時計時點</strong>：點 <strong>插入計時點</strong> 可快速插入國道與快速公路交流道，或自訂無括號站點。</li>
-            <li><strong>結束紀實</strong>：不需要手動按結束或存檔！系統會在每次操作後 <strong>0.5 秒內自動存進「3. 搭車日記」</strong>。要搭下一班時，回「1. 站名查詢」重新匯入就會自動另開全新一篇（就算同天、同路線、同車號也會分開存）。</li>
+            <li><strong>單手由上而下動線</strong>：到站先按右上 <strong>到站</strong>（記完變白底綠字，再按會跳出覆蓋確認）或 <strong>離站 / 開</strong>，接著在右半邊按 <strong>+上車 / +下車</strong>（上方同步顯示 <strong>上 X 下 Y 總 Z</strong>，點擊總 Z 可設定／校正車上人數），最後直接往下按 <strong>下一站 ›</strong>。</li>
+            <li><strong>編輯時間與漏記</strong>：如果想要編輯按下的時間或錯過站牌，請從這邊進入編輯。</li>
+            <li><strong>臨時計時點</strong>：點右下角 <strong>插入計時點</strong>，可選國道／快速公路，並以 <strong>順樁／逆樁</strong> 切換方向，也可點 <strong>＋ 批次匯入</strong> 暫存本趟自訂清單。</li>
+            <li><strong>結束紀實</strong>：操作後 0.5 秒會自動存進本機日記；搭完車請按右上角紅色 <strong>結束紀實</strong>，會立刻同步至試算表並跳回「3. 搭車日記」（若未按結束，下次開啟網頁會預設直接回到「2. 搭車紀實」）。</li>
           </ul>
         </div>
 
         <div class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3 space-y-1">
-          <p class="font-bold text-indigo-900">3. 怎麼編輯紀錄與輸出 PTT？</p>
+          <p class="font-bold text-indigo-900">3. 怎麼查看、編輯與精選日記？</p>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>當趟編輯</strong>：點 <strong>查看/編輯/輸出記錄</strong>，在表格點選任一站就能跳回去修改。</li>
-            <li><strong>修改舊紀錄</strong>：切到「<strong>3. 搭車日記</strong>」（可用月份或關鍵字搜尋），點該筆的 <strong>載入編輯</strong>，會直接打開總表方便挑站修正。</li>
-            <li><strong>複製 PTT 文</strong>：在「查看/編輯/輸出記錄 → 心得 & PTT 輸出」可撰寫心得、下載 <code>.txt</code> 或一鍵複製對齊好的 PTT 格式（亦可直接在搭車日記點「查看 PTT」）。</li>
+            <li><strong>純查看預覽</strong>：在「<strong>3. 搭車日記</strong>」點擊任一張卡片空白處，會直接打開該筆總表與 PTT 輸出（按 <code>✕</code> 關閉會留在搭車日記，不會啟動紀實；點擊任一站才會跳回編輯）。</li>
+            <li><strong>精選與篩選</strong>：每張卡片「查看 PTT」左邊有 <strong>☆ / ★ 精選星星</strong>，上方可用月份、關鍵字與 <strong>☆ 只看精選</strong> 篩選，並可點 <strong>繼續紀實</strong> 或 <strong>載入編輯</strong>。</li>
+            <li><strong>刪除與軟刪除</strong>：刪除紀錄會移除本機卡片，並在試算表 K 欄註記 <strong>已刪除</strong>（還原時不會再顯示）；若要永久刪除，請直接到試算表手動刪除該列。</li>
           </ul>
         </div>
 
         <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 space-y-1">
           <p class="font-bold text-amber-900">4. 備份、雲端同步與 API 金鑰</p>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>隱私隔離</strong>：所有搭車日記與 TDX 金鑰都只存在你自己的瀏覽器，其他使用者完全看不到。</li>
-            <li><strong>備份與換機</strong>：在「3. 搭車日記」可手動 <strong>匯出備份 (.json)</strong>，或點 <strong>雲端同步</strong> 貼上自己試算表綁定的 Google Apps Script 部署網址（使用 <code>@OnlyCurrentDoc</code> 最小權限，只存取該份試算表、1 趟＝1 列、自動切格防爆字數），停手 10 分鐘無新動作即自動更新當前紀實那一列。刪除本機日記不會刪掉雲端列，誤刪可從雲端下載救回。</li>
-            <li><strong>TDX API 金鑰</strong>：匿名模式每 IP 每日上限 20 次；常搭公車查詢建議免費註冊 TDX 基礎會員，點右上角 <strong>API 金鑰</strong> 填入即可。</li>
+            <li><strong>Google 試算表同步</strong>：使用 <code>@OnlyCurrentDoc</code> 最小權限，1 趟＝1 列，<strong>J 欄＝精選</strong>、<strong>K 欄＝已刪除</strong>、<strong>L 欄起＝完整 JSON</strong>（自動切格防爆字數）。按「結束紀實」會立即上傳；連續編輯時會先排入佇列，閒置 10 分鐘後批次同步所有異動行程。</li>
+            <li><strong>本機備份與 API 金鑰</strong>：可在「3. 搭車日記」使用 <strong>匯出 / 匯入備份 (.json)</strong>；<strong>API 金鑰</strong> 按鈕只會在「1. 站名查詢」右上角顯示（匿名模式每 IP 每日 20 次，建議免費註冊 TDX 基礎會員）。</li>
           </ul>
         </div>
       </div>
@@ -2366,7 +2402,7 @@
 
     function hasAnyTripActivity() {
       if (!recState.stops || !recState.stops.length) return false;
-      if ((recState.operator || '').trim() || (recState.plate || '').trim() || (recState.weather || '').trim() || (recState.headerNote || '').trim() || (recState.comment || '').trim() || (recState.dateNote || '').trim()) {
+      if ((recState.operator || '').trim() || (recState.plate || '').trim() || (recState.weather || '').trim() || (recState.headerNote || '').trim() || (recState.comment || '').trim() || (recState.privateNote || '').trim() || (recState.dateNote || '').trim()) {
         return true;
       }
       return recState.stops.some(s => s.time || s.departTime || (Number(s.board) || 0) > 0 || (Number(s.alight) || 0) > 0 || (s.note && s.note.trim()));
@@ -2447,6 +2483,10 @@
       recEl.modeDiaryBtn.className = tab === 'diary'
         ? 'h-10 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm flex items-center justify-center gap-1.5 transition'
         : idle;
+      const authBadgeEl = document.getElementById('authBadge');
+      const toggleSettingsBtnEl = document.getElementById('toggleSettingsBtn');
+      if (authBadgeEl) authBadgeEl.classList.toggle('hidden', tab !== 'query');
+      if (toggleSettingsBtnEl) toggleSettingsBtnEl.classList.toggle('hidden', tab !== 'query');
       if (tab === 'record') {
         requestAnimationFrame(() => fitStopNameFont());
         renderRecorder();
@@ -2471,6 +2511,7 @@
       recState.vehicleNote = '';
       recState.initialLoad = 0;
       recState.comment = '';
+      recState.privateNote = '';
       recState.onlyRecorded = true;
       recState.initialLoadConfirmed = false;
 
@@ -2541,6 +2582,12 @@
       recEl.recInitialLoadInput.value = recState.initialLoad;
       recEl.onlyRecordedToggle.checked = !!recState.onlyRecorded;
       recEl.recCommentInput.value = recState.comment || '';
+      const _pubC = document.getElementById('modalPublicCommentInput');
+      const _privC = document.getElementById('modalPrivateNoteInput');
+      if (_pubC) _pubC.value = recState.comment || '';
+      if (_privC) _privC.value = recState.privateNote || '';
+      const _expPrivC = document.getElementById('recPrivateNoteInput');
+      if (_expPrivC) _expPrivC.value = recState.privateNote || '';
       recEl.pttFormatSelect.value = recState.pttFormat || 'classic';
       renderOperatorPicker();
     }
@@ -3312,6 +3359,8 @@
         if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
           diaryPreviewEntry = null;
           if (recEl.recCommentInput) recEl.recCommentInput.value = recState.comment || '';
+          const _expPrivR = document.getElementById('recPrivateNoteInput');
+          if (_expPrivR) _expPrivR.value = recState.privateNote || '';
           renderRecorder();
         }
       });
@@ -3455,6 +3504,7 @@
         recState.initialLoad = 0;
         recState.initialLoadConfirmed = false;
         recState.comment = '';
+        recState.privateNote = '';
         recState.dateNote = '';
         recState.tripDayType = '';
         recState.tripRunType = '';
@@ -4244,10 +4294,9 @@
           recState.initialLoad = Math.max(0, parseInt(promptInitInput.value, 10) || 0);
           recState.initialLoadConfirmed = true;
           recEl.initLoadPromptModal.classList.add('hidden');
-          const act = pendingPaxAction;
           pendingPaxAction = null;
-          if (act) applyPaxAction(act);
-          else { saveRecorderState(); renderRecorder(); }
+          saveRecorderState();
+          renderRecorder();
           showToast(`已設定上車前人數：${recState.initialLoad} 人`);
         });
       }
@@ -4352,11 +4401,98 @@
         }
       });
 
+
+      const openCommentModalBtn = document.getElementById('openCommentModalBtn');
+      const commentModal = document.getElementById('commentModal');
+      const closeCommentModalBtn = document.getElementById('closeCommentModalBtn');
+      const doneCommentModalBtn = document.getElementById('doneCommentModalBtn');
+      const modalPublicCommentInput = document.getElementById('modalPublicCommentInput');
+      const modalPrivateNoteInput = document.getElementById('modalPrivateNoteInput');
+
+      function closeCommentModal() {
+        if (commentModal) commentModal.classList.add('hidden');
+      }
+      if (openCommentModalBtn && commentModal) {
+        openCommentModalBtn.addEventListener('click', () => {
+          if (modalPublicCommentInput) modalPublicCommentInput.value = recState.comment || '';
+          if (modalPrivateNoteInput) modalPrivateNoteInput.value = recState.privateNote || '';
+          commentModal.classList.remove('hidden');
+          if (modalPublicCommentInput) modalPublicCommentInput.focus();
+        });
+      }
+      if (closeCommentModalBtn) closeCommentModalBtn.addEventListener('click', closeCommentModal);
+      if (doneCommentModalBtn) doneCommentModalBtn.addEventListener('click', () => {
+        closeCommentModal();
+        showToast('已儲存心得與私人筆記');
+      });
+      if (commentModal) {
+        commentModal.addEventListener('click', (e) => {
+          if (e.target === commentModal) closeCommentModal();
+        });
+      }
+      if (modalPublicCommentInput) {
+        modalPublicCommentInput.addEventListener('input', () => {
+          recState.comment = modalPublicCommentInput.value;
+          if (recEl.recCommentInput) recEl.recCommentInput.value = recState.comment;
+          saveRecorderState();
+          renderRecorder();
+        });
+      }
+      if (modalPrivateNoteInput) {
+        modalPrivateNoteInput.addEventListener('input', () => {
+          recState.privateNote = modalPrivateNoteInput.value;
+          const _expPrivE = document.getElementById('recPrivateNoteInput');
+          if (_expPrivE) _expPrivE.value = recState.privateNote;
+          saveRecorderState();
+        });
+      }
+
+      let diaryPreviewNoteSaveTimer = null;
+      function scheduleSavePreviewEntryNotes(targetEntry) {
+        if (!targetEntry || !targetEntry.id) return;
+        targetEntry.savedAt = Date.now();
+        if (typeof regeneratePttTextFromEntry === 'function') {
+          targetEntry.pttText = regeneratePttTextFromEntry(targetEntry);
+          if (recEl.pttOutputTextarea) recEl.pttOutputTextarea.value = targetEntry.pttText;
+        }
+        if (diaryPreviewNoteSaveTimer) clearTimeout(diaryPreviewNoteSaveTimer);
+        diaryPreviewNoteSaveTimer = setTimeout(async () => {
+          try {
+            await diaryPut(targetEntry);
+            await refreshDiaryCache();
+            if (recState.activeTab === 'diary') renderDiary();
+            scheduleCloudAutoPush(targetEntry);
+          } catch (_) {}
+        }, 400);
+      }
+
       recEl.recCommentInput.addEventListener('input', () => {
+        if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
+          diaryPreviewEntry.comment = recEl.recCommentInput.value;
+          scheduleSavePreviewEntryNotes(diaryPreviewEntry);
+          return;
+        }
         recState.comment = recEl.recCommentInput.value;
+        const _pubC = document.getElementById('modalPublicCommentInput');
+        if (_pubC) _pubC.value = recState.comment;
         saveRecorderState();
         renderRecorder();
       });
+
+      const recPrivateNoteInput = document.getElementById('recPrivateNoteInput');
+      if (recPrivateNoteInput) {
+        recPrivateNoteInput.addEventListener('input', () => {
+          if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
+            diaryPreviewEntry.privateNote = recPrivateNoteInput.value;
+            scheduleSavePreviewEntryNotes(diaryPreviewEntry);
+            return;
+          }
+          recState.privateNote = recPrivateNoteInput.value;
+          const _privM = document.getElementById('modalPrivateNoteInput');
+          if (_privM) _privM.value = recState.privateNote;
+          saveRecorderState();
+        });
+      }
 
       recEl.pttFormatSelect.addEventListener('change', () => {
         recState.pttFormat = recEl.pttFormatSelect.value;
@@ -4775,9 +4911,18 @@
 
     async function refreshDiaryCache() {
       diaryCache = await diaryGetAll();
+      const extractTripTs = (entry) => {
+        const m = String(entry?.id || '').match(/^trip_(\d+)/);
+        return m ? Number(m[1]) : 0;
+      };
       diaryCache.sort((a, b) => {
         const da = (a.date || '').localeCompare(b.date || '');
         if (da !== 0) return -da;
+        const ta = extractTripTs(a);
+        const tb = extractTripTs(b);
+        if (ta !== tb) return tb - ta;
+        const idCmp = String(b.id || '').localeCompare(String(a.id || ''));
+        if (idCmp !== 0) return idCmp;
         return (b.savedAt || 0) - (a.savedAt || 0);
       });
       updateDiaryBadge();
@@ -4815,6 +4960,7 @@
         vehicleNote: recState.vehicleNote || '',
         rideSpan: (recState.vehicleNote && recState.vehicleNote.trim()) || autoSpan,
         comment: recState.comment || '',
+        privateNote: recState.privateNote || '',
         initialLoad: Number(recState.initialLoad) || 0,
         pttFormat: recState.pttFormat || 'classic',
         isFeatured: !forceNew && !!recState.diaryEntryId && !!(diaryCache.find(e => e.id === recState.diaryEntryId)?.isFeatured),
@@ -4874,6 +5020,7 @@
       recState.headerNote = entry.headerNote || '';
       recState.vehicleNote = entry.vehicleNote || '';
       recState.comment = entry.comment || '';
+      recState.privateNote = entry.privateNote || '';
       recState.initialLoad = Number(entry.initialLoad) || 0;
       recState.initialLoadConfirmed = true;
       recState.pttFormat = entry.pttFormat || 'classic';
@@ -4926,6 +5073,10 @@
 
       if (recEl.recCommentInput) {
         recEl.recCommentInput.value = entry.comment || '';
+      }
+      const _prevPrivEl = document.getElementById('recPrivateNoteInput');
+      if (_prevPrivEl) {
+        _prevPrivEl.value = entry.privateNote || '';
       }
       if (recEl.pttOutputTextarea) {
         recEl.pttOutputTextarea.value = entry.pttText || (typeof regeneratePttTextFromEntry === 'function' ? regeneratePttTextFromEntry(entry) : '');
@@ -4993,7 +5144,7 @@
         if (monthVal && !(e.date || '').startsWith(monthVal)) return false;
         if (q) {
           const stopNames = Array.isArray(e.stops) ? e.stops.map(s => s.name || '').join(' ') : '';
-          const hay = [e.date, e.dateNote, e.routeName, e.tripTag, e.cityLabel, e.operator, e.plate, e.fare, e.weather, e.rideSpan, e.comment, e.headerNote, stopNames]
+          const hay = [e.date, e.dateNote, e.routeName, e.tripTag, e.cityLabel, e.operator, e.plate, e.fare, e.weather, e.rideSpan, e.comment, e.privateNote, e.headerNote, stopNames]
             .filter(Boolean).join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -5040,12 +5191,13 @@
           </div>` : ''}
           ${metaParts ? `<p class="text-[11px] text-slate-500">${escapeHtmlDiary(metaParts)}</p>` : ''}
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${escapeHtmlDiary(durText)}</span>
-            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${entry.recordedCount || 0}站</span>
+            <span class="px-2 py-0.5 rounded-full bg-violet-50 text-violet-800 border border-violet-200">${escapeHtmlDiary(durText)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">${entry.recordedCount || 0}站</span>
             <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">上${entry.totalBoard || 0}‧下${entry.totalAlight || 0}</span>
             <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">車內最大人數${cardSummary.maxLoad}人</span>
           </div>
-          ${entry.comment ? `<p class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5 line-clamp-2">${escapeHtmlDiary(entry.comment)}</p>` : ''}
+          ${entry.comment ? `<p data-diary-notes="1" title="點擊編輯公開心得與私人筆記" class="text-[11px] text-slate-600 bg-slate-50 hover:bg-emerald-50/60 hover:ring-1 hover:ring-emerald-200 rounded-lg px-2.5 py-1.5 line-clamp-2 transition">${escapeHtmlDiary(entry.comment)}</p>` : ''}
+          ${entry.privateNote ? `<p data-diary-notes="1" title="點擊編輯公開心得與私人筆記" class="text-[11px] text-stone-600 bg-stone-50/80 hover:bg-stone-100 border border-stone-200/80 rounded-lg px-2.5 py-1.5 line-clamp-2 transition"><span class="font-semibold text-stone-500 mr-1">私人筆記</span>${escapeHtmlDiary(entry.privateNote)}</p>` : ''}
           <div class="flex flex-wrap items-center justify-end gap-1.5 pt-1 border-t border-slate-100">
             <button type="button" data-diary-star="${escapeHtmlDiary(entry.id)}" title="${entry.isFeatured ? '取消精選' : '設為精選'}" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition ${entry.isFeatured ? 'bg-amber-50 text-amber-500 border-amber-300' : 'bg-white text-slate-300 border-slate-200 hover:text-amber-500 hover:border-amber-200'}">${entry.isFeatured ? '★' : '☆'}</button>
             <button type="button" data-diary-view="${escapeHtmlDiary(entry.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition">查看 PTT</button>
@@ -5056,7 +5208,11 @@
         `;
         card.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
-          openDiaryPreviewTable(entry);
+          if (e.target.closest('[data-diary-notes]')) {
+            openDiaryPreviewTable(entry, 'export');
+          } else {
+            openDiaryPreviewTable(entry, 'list');
+          }
         });
         box.appendChild(card);
       });
@@ -5094,6 +5250,7 @@
           recState.headerNote = entry.headerNote || '';
           recState.vehicleNote = entry.vehicleNote || '';
           recState.comment = entry.comment || '';
+          recState.privateNote = entry.privateNote || '';
           recState.initialLoad = Number(entry.initialLoad) || 0;
           recState.initialLoadConfirmed = true;
           recState.pttFormat = entry.pttFormat || 'classic';
@@ -5129,6 +5286,7 @@
           recState.headerNote = entry.headerNote || '';
           recState.vehicleNote = entry.vehicleNote || '';
           recState.comment = entry.comment || '';
+          recState.privateNote = entry.privateNote || '';
           recState.initialLoad = Number(entry.initialLoad) || 0;
           recState.initialLoadConfirmed = true;
           recState.pttFormat = entry.pttFormat || 'classic';
@@ -5196,6 +5354,7 @@
             recState.headerNote = '';
             recState.vehicleNote = '';
             recState.comment = '';
+            recState.privateNote = '';
             recState.initialLoad = 0;
             recState.initialLoadConfirmed = false;
             recState.stops = [];
@@ -5542,6 +5701,7 @@ function doPost(e) {
         recState.headerNote = entry.headerNote || '';
         recState.vehicleNote = entry.vehicleNote || '';
         recState.comment = entry.comment || '';
+        recState.privateNote = entry.privateNote || '';
         recState.initialLoad = Number(entry.initialLoad) || 0;
         recState.pttFormat = entry.pttFormat || 'classic';
         recState.stops = JSON.parse(JSON.stringify(entry.stops));
