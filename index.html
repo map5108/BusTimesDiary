@@ -146,29 +146,32 @@
     <!-- Search Card -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
       <form id="queryForm" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-4">
-            <label for="citySelect" class="block text-xs font-semibold text-slate-700 mb-1.5">縣市 / 公路客運（City / InterCity）</label>
-            <select id="citySelect" class="w-full h-11 px-3 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"></select>
+        <div class="space-y-3">
+          <div>
+            <span class="block text-xs font-semibold text-slate-700 mb-1.5">縣市 / 公路客運</span>
+            <div id="cityChipGrid" class="flex flex-wrap gap-1.5"></div>
+            <select id="citySelect" class="hidden"></select>
           </div>
-          <div class="sm:col-span-5">
-            <label for="routeInput" class="block text-xs font-semibold text-slate-700 mb-1.5">公車路線名稱（RouteName）</label>
-            <input id="routeInput" type="text" placeholder="例如 307、紅56，或公路客運 1819、9028" value="307" class="w-full h-11 px-3.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" />
-            <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-              <button type="button" data-route-suffix="副" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">副</button>
-              <button type="button" data-route-suffix="區" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">區</button>
-              <button type="button" data-route-suffix="直" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">直</button>
-              <button type="button" data-route-suffix="跳蛙" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">跳蛙</button>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div class="sm:col-span-8">
+              <label for="routeInput" class="block text-xs font-semibold text-slate-700 mb-1.5">公車路線名稱（RouteName）</label>
+              <input id="routeInput" type="text" placeholder="例如 307、263、紅56，或公路客運 1819、9028" value="" class="w-full h-11 px-3.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" />
+              <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                <button type="button" data-route-suffix="副" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">副</button>
+                <button type="button" data-route-suffix="區" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">區</button>
+                <button type="button" data-route-suffix="直" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">直</button>
+                <button type="button" data-route-suffix="跳蛙" class="route-suffix-chip px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 text-xs font-medium border border-slate-200 transition">跳蛙</button>
+              </div>
             </div>
-          </div>
-          <div class="sm:col-span-3 flex items-end gap-2">
-            <button id="searchBtn" type="submit" class="w-full h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed">
+            <div class="sm:col-span-4 sm:pt-6">
+              <button id="searchBtn" type="submit" class="w-full h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed">
               <svg id="searchIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.3-4.3"></path>
               </svg>
               <span id="searchBtnText">查詢站名</span>
             </button>
+          </div>
           </div>
         </div>
 
@@ -226,7 +229,7 @@
     </div>
 
     <!-- Results Card -->
-    <section id="resultSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden fade-in">
+    <section id="resultSection" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden fade-in">
       <!-- Result Header -->
       <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -683,16 +686,39 @@
             <button id="nextInterchangeBtn" type="button" class="h-10 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white shrink-0 transition">下一個 ›</button>
           </div>
 
-          <div>
-            <label for="checkpointNameInput" class="block text-[10px] font-semibold text-indigo-900 mb-1">名稱微調（自訂節點 · 一律插入在目前站之後）</label>
-            <input id="checkpointNameInput" type="text" placeholder="可自行修改名稱" class="w-full h-9 px-2.5 text-xs rounded-lg border border-indigo-200 bg-white" />
-            <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-              <button id="prefixUpBtn" type="button" class="px-2.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-[11px] font-bold text-indigo-800">上</button>
-              <button id="prefixDownBtn" type="button" class="px-2.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-[11px] font-bold text-indigo-800">下</button>
-              <label class="inline-flex items-center gap-1 text-[11px] text-slate-700 cursor-pointer select-none ml-1">
-                <input id="cpUseParensToggle" type="checkbox" checked class="rounded border-indigo-300 text-indigo-600" />
-                <span>加上括號（）</span>
-              </label>
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-8">
+              <label for="checkpointNameInput" class="block text-[10px] font-semibold text-indigo-900 mb-1">名稱微調（自訂節點）</label>
+              <input id="checkpointNameInput" type="text" placeholder="可自行修改名稱" class="w-full h-9 px-2.5 text-xs rounded-lg border border-indigo-200 bg-white" />
+            </div>
+            <div class="col-span-4">
+              <label for="checkpointPosSelect" class="block text-[10px] font-semibold text-indigo-900 mb-1">插入位置</label>
+              <select id="checkpointPosSelect" class="w-full h-9 px-1.5 text-xs rounded-lg border border-indigo-200 bg-white">
+                <option value="after">目前站之後</option>
+                <option value="before">目前站之前</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="prefixUpBtn" type="button" class="px-2.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-[11px] font-bold text-indigo-800">上</button>
+            <button id="prefixDownBtn" type="button" class="px-2.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-[11px] font-bold text-indigo-800">下</button>
+            <button id="clearCheckpointNameBtn" type="button" class="px-2.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-600 border border-rose-200">清除</button>
+            <button id="toggleCpBatchBtn" type="button" class="px-2.5 py-0.5 rounded bg-teal-50 hover:bg-teal-100 text-[11px] font-semibold text-teal-800 border border-teal-200">＋ 批次匯入</button>
+            <label class="inline-flex items-center gap-1 text-[11px] text-slate-700 cursor-pointer select-none ml-1">
+              <input id="cpUseParensToggle" type="checkbox" checked class="rounded border-indigo-300 text-indigo-600" />
+              <span>加上括號（）</span>
+            </label>
+            <label class="inline-flex items-center gap-1 text-[11px] text-slate-700 cursor-pointer select-none">
+              <input id="cpAutoClearToggle" type="checkbox" class="rounded border-rose-300 text-rose-600" />
+              <span>插入後清除站名</span>
+            </label>
+          </div>
+          <div id="cpBatchImportBox" class="hidden rounded-xl bg-teal-50/70 border border-teal-200 p-2.5 space-y-2">
+            <p class="text-[11px] text-teal-900 font-medium">批次匯入自訂計時點（一行一個，僅限本趟暫存、開新紀實自動清空）</p>
+            <textarea id="cpBatchTextarea" rows="3" placeholder="例如：&#10;上五股交流道&#10;下林口交流道" class="w-full p-2 text-xs font-mono rounded-lg border border-teal-200 bg-white"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <button id="clearCpCustomListBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-rose-600 bg-white border border-rose-200 hover:bg-rose-50">清空自訂清單</button>
+              <button id="applyCpBatchBtn" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold text-white bg-teal-600 hover:bg-teal-700">加入清單</button>
             </div>
           </div>
 
@@ -775,16 +801,50 @@
 
       <!-- MODAL 6: 第一次編輯上下車人數時的車內人數確認 -->
       <div id="initLoadPromptModal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xs p-5 space-y-3.5 fade-in text-center">
-          <div class="space-y-1">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-4 sm:p-5 space-y-3 fade-in max-h-[90vh] overflow-y-auto">
+          <div class="space-y-0.5 text-center">
             <h3 class="text-sm font-bold text-slate-900">先確認上車前的車內人數</h3>
-            <p class="text-xs text-slate-500">這是本趟第一次記錄上下車人數，請問上車前車上原有幾人？</p>
+            <p class="text-xs text-slate-500">這是本趟第一次記錄上下車人數，可直接設定或快填：</p>
           </div>
-          <div class="space-y-2">
-            <button id="promptInitZeroBtn" type="button" class="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">車內設為 0 人（直接繼續）</button>
-            <button id="promptInitCustomBtn" type="button" class="w-full h-11 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">自行編輯人數（原有x人 / 上x下y總z）</button>
+
+          <button id="promptInitZeroBtn" type="button" class="w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">車內設為 0 人（直接繼續）</button>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+            <p class="text-xs font-bold text-slate-700">直接設定上車前人數</p>
+            <div class="flex items-center justify-center gap-2">
+              <button id="promptInitMinusBtn" type="button" class="w-10 h-10 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-700 text-lg active:scale-95">−</button>
+              <input id="promptInitInput" type="number" min="0" value="0" class="w-20 h-10 text-center text-lg font-bold font-mono rounded-xl border border-slate-300 bg-white" />
+              <button id="promptInitPlusBtn" type="button" class="w-10 h-10 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-700 text-lg active:scale-95">＋</button>
+            </div>
+            <button id="promptInitApplyBtn" type="button" class="w-full h-9 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition">套用人數並繼續</button>
           </div>
-          <button id="promptInitCancelBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-600">取消</button>
+
+          <div class="rounded-xl bg-sky-50/80 border border-sky-200 p-3 space-y-2">
+            <div>
+              <p class="text-xs font-bold text-sky-900">本趟紀實起站快填（自動回推上車前人數）</p>
+              <p class="text-[11px] text-sky-700/90 mt-0.5">例如記得上 3、下 4、總 12，套用後自動回推原本車上 13 人。</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="promptFsBoardInput" class="block text-[10px] font-semibold text-emerald-800 mb-0.5 text-center">上</label>
+                <input id="promptFsBoardInput" type="number" min="0" placeholder="3" class="w-full h-9 text-center font-mono font-bold text-sm rounded-lg border border-emerald-300 bg-white" />
+              </div>
+              <div>
+                <label for="promptFsAlightInput" class="block text-[10px] font-semibold text-amber-800 mb-0.5 text-center">下</label>
+                <input id="promptFsAlightInput" type="number" min="0" placeholder="4" class="w-full h-9 text-center font-mono font-bold text-sm rounded-lg border border-amber-300 bg-white" />
+              </div>
+              <div>
+                <label for="promptFsTotalInput" class="block text-[10px] font-semibold text-sky-800 mb-0.5 text-center">總</label>
+                <input id="promptFsTotalInput" type="number" min="0" placeholder="12" class="w-full h-9 text-center font-mono font-bold text-sm rounded-lg border border-sky-300 bg-white" />
+              </div>
+            </div>
+            <button id="promptInitFsApplyBtn" type="button" class="w-full h-9 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">套用並回推原本人數</button>
+          </div>
+
+          <button id="promptInitCustomBtn" type="button" class="hidden"></button>
+          <div class="text-center">
+            <button id="promptInitCancelBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-600 px-3 py-1">取消</button>
+          </div>
         </div>
       </div>
     </div> <!-- /#tabRecord -->
@@ -855,14 +915,17 @@
         </div>
 
         <!-- Search & Filter Bar -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t border-slate-100">
-          <div class="sm:col-span-3">
+        <div class="grid grid-cols-2 sm:grid-cols-12 gap-2 pt-2 border-t border-slate-100">
+          <div class="col-span-1 sm:col-span-3">
             <input id="diaryMonthFilter" type="month" class="w-full h-9 px-2.5 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
-          <div class="sm:col-span-7">
+          <div class="col-span-1 sm:col-span-2">
+            <button id="diaryFeaturedFilterBtn" type="button" class="w-full h-9 rounded-xl bg-white hover:bg-amber-50 text-slate-600 border border-slate-300 text-xs font-semibold transition">☆ 只看精選</button>
+          </div>
+          <div class="col-span-2 sm:col-span-5">
             <input id="diarySearchInput" type="text" placeholder="搜尋路線、業者、車號、連假備註、站名或心得..." class="w-full h-9 px-3 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
-          <div class="sm:col-span-2">
+          <div class="col-span-2 sm:col-span-2">
             <button id="clearDiaryFilterBtn" type="button" class="w-full h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">清除篩選</button>
           </div>
         </div>
@@ -896,11 +959,7 @@
       </div>
     </div> <!-- /#tabDiary -->
 
-    <!-- Footer Note -->
-    <footer class="text-center text-xs text-slate-400 py-3 space-y-1">
-      <p>資料介面依據交通部 TDX 運輸資料流通服務平台 <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-500">/City/{City}/{RouteName}</code> 與 <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-500">/InterCity/{RouteName}</code></p>
-      <p>初始範例路線（臺北市 307）取自大臺北公車 / 臺北市交通資訊無障礙網公開站牌清單，僅供介面預覽；即時資料請點選「查詢站名」。</p>
-    </footer>
+
 
       <!-- MODAL 3 (Integrated): 查看 / 編輯 / 輸出記錄 + 心得 -->
       <div id="tableModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
@@ -1133,10 +1192,10 @@
     // App State
     const state = {
       city: 'Taipei',
-      routeQuery: '307',
-      rawData: SAMPLE_307,
-      isSample: true,
-      selectedRouteName: '307',
+      routeQuery: '',
+      rawData: [],
+      isSample: false,
+      selectedRouteName: '',
       selectedRecordIndex: 0,
       filterText: '',
       viewMode: 'timeline',
@@ -1304,7 +1363,7 @@
 
     function updateUrlPreview() {
       const city = el.citySelect.value || 'Taipei';
-      const rawRoute = (el.routeInput.value || '307').trim();
+      const rawRoute = (el.routeInput.value || '').trim();
       const resolved = resolveRouteAlias(city, rawRoute);
       el.apiUrlPreview.textContent = buildApiUrl(city, resolved.route);
     }
@@ -1376,6 +1435,7 @@
         queryBtn.textContent = `${CITY_MAP[item.city] || item.city} ${item.route}`;
         queryBtn.addEventListener('click', () => {
           el.citySelect.value = item.city;
+          if (window.__syncCityChipsUI) window.__syncCityChipsUI();
           el.routeInput.value = item.route;
           updateUrlPreview();
           executeQuery(item.city, item.route);
@@ -1414,6 +1474,7 @@
         queryBtn.textContent = `${CITY_MAP[item.city] || item.city} ${item.route}`;
         queryBtn.addEventListener('click', () => {
           el.citySelect.value = item.city;
+          if (window.__syncCityChipsUI) window.__syncCityChipsUI();
           el.routeInput.value = item.route;
           updateUrlPreview();
           executeQuery(item.city, item.route);
@@ -2295,9 +2356,9 @@
       if (mins >= 60) {
         const h = Math.floor(mins / 60);
         const m = mins % 60;
-        return `${h} 小時 ${m} 分`;
+        return `${h}小時${m}分`;
       }
-      return `${mins} 分`;
+      return `${mins}分`;
     }
 
     let diaryAutoSaveTimer = null;
@@ -2378,6 +2439,7 @@
       // Fresh attributes every time a new recording starts!
       recState.diaryEntryId = '';
       recState.isRecordingActive = !!activate;
+      if (activate && typeof window.__clearCustomCpList === 'function') window.__clearCustomCpList();
       recState.date = getTodayISO();
       recState.plate = '';
       recState.fare = '';
@@ -2775,14 +2837,15 @@
         recEl.recordBadgeCount.classList.add('hidden');
       }
 
-      // Toggle 接續往程 / 接續返程 buttons based on available directions in current query
+      // Toggle 接續往程 / 接續返程 buttons (prefer live query group, fallback to persisted savedLegStops after refresh)
       const curQ = getCurrentActiveRecord();
       const routeGroup = curQ && getRouteDisplayName(curQ) === recState.routeName
         ? getFilteredRecords().filter(r => getRouteDisplayName(r) === recState.routeName)
         : [];
-      const hasOut = routeGroup.some(r => r.Direction === 0);
-      const hasRet = routeGroup.some(r => r.Direction === 1);
-      recEl.appendLegBar.classList.toggle('hidden', !(hasOut || hasRet) || routeGroup.length < 2);
+      const savedLegs = recState.savedLegStops || {};
+      const hasOut = routeGroup.some(r => r.Direction === 0) || (Array.isArray(savedLegs[0]) && savedLegs[0].length > 0);
+      const hasRet = routeGroup.some(r => r.Direction === 1) || (Array.isArray(savedLegs[1]) && savedLegs[1].length > 0);
+      recEl.appendLegBar.classList.toggle('hidden', !(hasOut || hasRet));
       recEl.appendOutboundBtn.classList.toggle('hidden', !hasOut);
       recEl.appendReturnBtn.classList.toggle('hidden', !hasRet);
 
@@ -2812,10 +2875,29 @@
       recEl.statBoardAlight.textContent = `+${stats.totalBoard} / -${stats.totalAlight}`;
       recEl.statRecordedCount.textContent = `${stats.recordedCount}/${recState.stops.length}`;
 
-      // Dynamic "xxxx表定發車" quick chips (current direction + opposite direction origin if available)
+      // Dynamic "xxxx表定發車" quick chips (strictly THIS route's outbound first stop & return first stop)
       const routeFirstStop = recState.stops.find(s => s.type !== 'checkpoint');
-      const originLabel = routeFirstStop ? `${routeFirstStop.name}表定發車` : '表定發車';
-      recEl.headerOriginSchedBtn.textContent = originLabel;
+      const liveMatchGroup = (curQ && recState.routeName && getRouteDisplayName(curQ) === recState.routeName)
+        ? routeGroup
+        : [];
+      const getLegFirstStop = (dir) => {
+        const rec = liveMatchGroup.find(r => r.Direction === dir);
+        if (rec && Array.isArray(rec.Stops) && rec.Stops.length > 0) {
+          const sorted = [...rec.Stops].sort((a, b) => (a.StopSequence || 0) - (b.StopSequence || 0));
+          return sorted[0]?.StopName?.Zh_tw || '';
+        }
+        const savedList = recState.savedLegStops && recState.savedLegStops[dir];
+        if (Array.isArray(savedList) && savedList.length > 0) {
+          return savedList[0] || '';
+        }
+        return '';
+      };
+      const outFirstName = getLegFirstStop(0) || (routeFirstStop ? routeFirstStop.name : '');
+      const retFirstName = getLegFirstStop(1);
+
+      recEl.headerOriginSchedBtn.textContent = outFirstName ? `${outFirstName}表定發車` : '表定發車';
+      recEl.headerOriginSchedBtn.dataset.originName = outFirstName || '';
+
       updateTripTagUI();
       document.querySelectorAll('.weather-note-chip').forEach(btn => {
         const note = btn.dataset.weatherNote;
@@ -2825,19 +2907,13 @@
           ? 'weather-note-chip px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-semibold border border-amber-600 transition'
           : 'weather-note-chip px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-[10px] font-medium text-amber-800 border border-amber-200 transition';
       });
-      const activeRouteRec = getCurrentActiveRecord();
-      const pairedOppRec = activeRouteRec ? getPairedReturnRecord(activeRouteRec) : null;
-      if (pairedOppRec && Array.isArray(pairedOppRec.Stops) && pairedOppRec.Stops.length > 0) {
-        const oppSorted = [...pairedOppRec.Stops].sort((a, b) => (a.StopSequence || 0) - (b.StopSequence || 0));
-        const oppFirstName = oppSorted[0]?.StopName?.Zh_tw || '';
-        if (oppFirstName && oppFirstName !== routeFirstStop?.name) {
-          recEl.headerOtherOriginSchedBtn.textContent = `${oppFirstName}表定發車`;
-          recEl.headerOtherOriginSchedBtn.dataset.originName = oppFirstName;
-          recEl.headerOtherOriginSchedBtn.classList.remove('hidden');
-        } else {
-          recEl.headerOtherOriginSchedBtn.classList.add('hidden');
-        }
+
+      if (retFirstName && retFirstName !== outFirstName) {
+        recEl.headerOtherOriginSchedBtn.textContent = `${retFirstName}表定發車`;
+        recEl.headerOtherOriginSchedBtn.dataset.originName = retFirstName;
+        recEl.headerOtherOriginSchedBtn.classList.remove('hidden');
       } else {
+        recEl.headerOtherOriginSchedBtn.dataset.originName = '';
         recEl.headerOtherOriginSchedBtn.classList.add('hidden');
       }
 
@@ -2980,9 +3056,8 @@
 
     function initRecorderEvents() {
       const hasSaved = loadRecorderState();
-      if (!hasSaved && Array.isArray(SAMPLE_307) && SAMPLE_307[0]) {
-        const sampleStops = SAMPLE_307[0].Stops.map(s => s.StopName.Zh_tw);
-        importStopsToRecorder('307', '臺北市', '去程（範例）', sampleStops, '', 0, false);
+      if (!hasSaved) {
+        syncMetaInputs();
       } else {
         syncMetaInputs();
         if (recState.isRecordingActive && recState.stops.length > 0) {
@@ -3092,6 +3167,18 @@
             dirText = '去→返連貫';
           }
         }
+        const legGroup = getFilteredRecords().filter(r => getRouteDisplayName(r) === getRouteDisplayName(current));
+        const savedLegs = {};
+        [0, 1].forEach(d => {
+          const rec = legGroup.find(r => r.Direction === d);
+          if (rec && Array.isArray(rec.Stops) && rec.Stops.length) {
+            savedLegs[d] = [...rec.Stops]
+              .sort((a, b) => (a.StopSequence || 0) - (b.StopSequence || 0))
+              .map(s => s.StopName?.Zh_tw || '').filter(Boolean);
+          }
+        });
+        recState.savedLegStops = Object.keys(savedLegs).length ? savedLegs : null;
+
 
         let startIndex = 0;
         if (startStopSeq !== null) {
@@ -3136,17 +3223,23 @@
       recEl.startRecordFromRouteBtn.addEventListener('click', () => launchRecorderFromCurrentRoute());
       recEl.startRoundTripBtn.addEventListener('click', () => launchRecorderFromCurrentRoute({ roundTrip: true }));
       function appendDirectionStops(targetDir, label) {
+        let addNames = [];
         const current = getCurrentActiveRecord();
-        if (!current) return;
-        const group = getFilteredRecords().filter(r => getRouteDisplayName(r) === getRouteDisplayName(current));
-        const targetRec = group.find(r => r.Direction === targetDir);
-        if (!targetRec || !Array.isArray(targetRec.Stops)) {
+        if (current && getRouteDisplayName(current) === recState.routeName) {
+          const group = getFilteredRecords().filter(r => getRouteDisplayName(r) === getRouteDisplayName(current));
+          const targetRec = group.find(r => r.Direction === targetDir);
+          if (targetRec && Array.isArray(targetRec.Stops)) {
+            addNames = [...targetRec.Stops].sort((a, b) => (a.StopSequence || 0) - (b.StopSequence || 0))
+              .map(s => s.StopName?.Zh_tw || '').filter(Boolean);
+          }
+        }
+        if (!addNames.length && recState.savedLegStops && Array.isArray(recState.savedLegStops[targetDir])) {
+          addNames = [...recState.savedLegStops[targetDir]];
+        }
+        if (!addNames.length) {
           showToast(`此路線目前查無對應的${label}站序`);
           return;
         }
-        const addNames = [...targetRec.Stops].sort((a, b) => (a.StopSequence || 0) - (b.StopSequence || 0))
-          .map(s => s.StopName?.Zh_tw || '').filter(Boolean);
-        if (!addNames.length) return;
         const toAdd = addNames;
         let nextSeq = recState.stops.filter(s => s.type !== 'checkpoint').length + 1;
         toAdd.forEach(name => {
@@ -3195,17 +3288,31 @@
         recEl.tableModal.classList.add('hidden');
         if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
           diaryPreviewEntry = null;
+          if (recEl.recCommentInput) recEl.recCommentInput.value = recState.comment || '';
           renderRecorder();
         }
       });
-      recEl.recordsTabListBtn.addEventListener('click', () => switchRecordsModalTab('list'));
+      recEl.recordsTabListBtn.addEventListener('click', () => {
+        switchRecordsModalTab('list');
+        if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
+          openDiaryPreviewTable(diaryPreviewEntry, 'list');
+        }
+      });
       recEl.recordsTabExportBtn.addEventListener('click', () => {
         switchRecordsModalTab('export');
-        renderRecorder();
+        if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
+          openDiaryPreviewTable(diaryPreviewEntry, 'export');
+        } else {
+          renderRecorder();
+        }
       });
       recEl.goToExportTabBtn.addEventListener('click', () => {
         switchRecordsModalTab('export');
-        renderRecorder();
+        if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
+          openDiaryPreviewTable(diaryPreviewEntry, 'export');
+        } else {
+          renderRecorder();
+        }
       });
       recEl.openTimeEditBtn.addEventListener('click', () => {
         recEl.timeEditDrawer.classList.toggle('hidden');
@@ -3413,8 +3520,10 @@
         }
       };
       recEl.headerOriginSchedBtn.addEventListener('click', () => {
+        const originName = recEl.headerOriginSchedBtn.dataset.originName || '';
         const firstStop = recState.stops.find(s => s.type !== 'checkpoint');
-        const txt = firstStop ? `${firstStop.name}表定發車` : '表定發車';
+        const name = originName || (firstStop ? firstStop.name : '');
+        const txt = name ? `${name}表定發車` : '表定發車';
         appendHeaderSchedNote(txt);
       });
       recEl.headerOtherOriginSchedBtn.addEventListener('click', () => {
@@ -3581,8 +3690,16 @@
         });
       });
 
-      // Populate Highway / Expressway selector (10 Freeways + 台61~台88)
-      const hwState = { hwId: 'N1', icIdx: 0, dir: 'forward' };
+      // Populate Highway / Expressway selector (default blank)
+      const hwState = { hwId: '', icIdx: -1, dir: 'forward' };
+      const hwBlankOpt = document.createElement('option');
+      hwBlankOpt.value = '';
+      hwBlankOpt.textContent = '— 請選擇高快速公路 —';
+      recEl.highwaySelect.appendChild(hwBlankOpt);
+      const hwCustomOpt = document.createElement('option');
+      hwCustomOpt.value = '__CUSTOM__';
+      hwCustomOpt.textContent = '★ 自訂批次清單（0）';
+      recEl.highwaySelect.appendChild(hwCustomOpt);
       const hwGroupsMap = new Map();
       HIGHWAY_DATA.forEach(hw => {
         if (!hwGroupsMap.has(hw.group)) {
@@ -3598,26 +3715,51 @@
       });
 
       function getCurrentHighway() {
-        return HIGHWAY_DATA.find(h => h.id === hwState.hwId) || HIGHWAY_DATA[0];
+        return HIGHWAY_DATA.find(h => h.id === hwState.hwId) || null;
       }
 
       function getOrderedInterchanges() {
+        if (hwState.hwId === '__CUSTOM__') {
+          const custom = Array.isArray(window.__customCpList) ? window.__customCpList : [];
+          return hwState.dir === 'reverse' ? [...custom].reverse() : custom;
+        }
         const hw = getCurrentHighway();
+        if (!hw) return [];
         return hwState.dir === 'reverse' ? [...hw.items].reverse() : hw.items;
       }
 
       function renderHighwayNavigator() {
         const list = getOrderedInterchanges();
-        if (hwState.icIdx >= list.length) hwState.icIdx = list.length - 1;
-        if (hwState.icIdx < 0) hwState.icIdx = 0;
-
         recEl.interchangeSelect.innerHTML = '';
+        const icBlankOpt = document.createElement('option');
+        icBlankOpt.value = '';
+        icBlankOpt.textContent = list.length ? '— 請選擇交流道 —' : '— 請先選擇公路 —';
+        recEl.interchangeSelect.appendChild(icBlankOpt);
+
+        if (!list.length) {
+          hwState.icIdx = -1;
+          recEl.interchangeSelect.value = '';
+          recEl.currentInterchangeDisplay.textContent = '—';
+          recEl.prevInterchangeBtn.disabled = true;
+          recEl.nextInterchangeBtn.disabled = true;
+          return;
+        }
+
         list.forEach((name, idx) => {
           const opt = document.createElement('option');
           opt.value = idx;
           opt.textContent = `${idx + 1}. ${name}`;
           recEl.interchangeSelect.appendChild(opt);
         });
+
+        if (hwState.icIdx >= list.length) hwState.icIdx = list.length - 1;
+        if (hwState.icIdx < 0) {
+          recEl.interchangeSelect.value = '';
+          recEl.currentInterchangeDisplay.textContent = '—';
+          recEl.prevInterchangeBtn.disabled = true;
+          recEl.nextInterchangeBtn.disabled = false;
+          return;
+        }
         recEl.interchangeSelect.value = String(hwState.icIdx);
         const curName = list[hwState.icIdx] || '';
         recEl.currentInterchangeDisplay.textContent = curName;
@@ -3630,7 +3772,8 @@
 
       recEl.highwaySelect.addEventListener('change', () => {
         hwState.hwId = recEl.highwaySelect.value;
-        hwState.icIdx = 0;
+        hwState.icIdx = hwState.hwId ? 0 : -1;
+        if (!hwState.hwId) recEl.checkpointNameInput.value = '';
         renderHighwayNavigator();
       });
 
@@ -3703,6 +3846,73 @@
       };
       recEl.prefixUpBtn.addEventListener('click', () => applyCheckpointPrefix('上'));
       recEl.prefixDownBtn.addEventListener('click', () => applyCheckpointPrefix('下'));
+      window.__customCpList = Array.isArray(window.__customCpList) ? window.__customCpList : [];
+      function refreshCustomCpLabel() {
+        hwCustomOpt.textContent = `★ 自訂批次清單（${window.__customCpList.length}）`;
+      }
+      window.__clearCustomCpList = function() {
+        window.__customCpList = [];
+        refreshCustomCpLabel();
+        if (hwState.hwId === '__CUSTOM__') {
+          hwState.icIdx = -1;
+          renderHighwayNavigator();
+        }
+      };
+      const toggleCpBatchBtn = document.getElementById('toggleCpBatchBtn');
+      const cpBatchImportBox = document.getElementById('cpBatchImportBox');
+      const cpBatchTextarea = document.getElementById('cpBatchTextarea');
+      const applyCpBatchBtn = document.getElementById('applyCpBatchBtn');
+      const clearCpCustomListBtn = document.getElementById('clearCpCustomListBtn');
+      if (toggleCpBatchBtn && cpBatchImportBox) {
+        toggleCpBatchBtn.addEventListener('click', () => {
+          cpBatchImportBox.classList.toggle('hidden');
+          if (!cpBatchImportBox.classList.contains('hidden') && cpBatchTextarea) cpBatchTextarea.focus();
+        });
+      }
+      if (applyCpBatchBtn && cpBatchTextarea) {
+        applyCpBatchBtn.addEventListener('click', () => {
+          const lines = cpBatchTextarea.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          if (!lines.length) {
+            showToast('請先輸入至少一個計時點名稱');
+            return;
+          }
+          const startIdx = window.__customCpList.length;
+          window.__customCpList.push(...lines);
+          refreshCustomCpLabel();
+          cpBatchTextarea.value = '';
+          cpBatchImportBox.classList.add('hidden');
+          hwState.hwId = '__CUSTOM__';
+          recEl.highwaySelect.value = '__CUSTOM__';
+          hwState.dir = 'forward';
+          updateHighwayDirToggleUI();
+          hwState.icIdx = startIdx;
+          renderHighwayNavigator();
+          showToast(`已匯入 ${lines.length} 個自訂計時點（共 ${window.__customCpList.length} 個）`);
+        });
+      }
+      if (clearCpCustomListBtn) {
+        clearCpCustomListBtn.addEventListener('click', () => {
+          window.__clearCustomCpList();
+          showToast('已清空自訂計時點清單');
+        });
+      }
+      const clearCheckpointNameBtn = document.getElementById('clearCheckpointNameBtn');
+      const cpAutoClearToggle = document.getElementById('cpAutoClearToggle');
+      if (cpAutoClearToggle) {
+        cpAutoClearToggle.checked = safeStorageGet('tdx_cp_auto_clear') === '1';
+        cpAutoClearToggle.addEventListener('change', () => {
+          safeStorageSet('tdx_cp_auto_clear', cpAutoClearToggle.checked ? '1' : '0');
+        });
+      }
+      if (clearCheckpointNameBtn) {
+        clearCheckpointNameBtn.addEventListener('click', () => {
+          recEl.checkpointNameInput.value = '';
+          hwState.icIdx = -1;
+          recEl.interchangeSelect.value = '';
+          recEl.currentInterchangeDisplay.textContent = '—';
+          recEl.checkpointNameInput.focus();
+        });
+      }
 
       recEl.insertCheckpointNowBtn.addEventListener('click', () => {
         const rawName = (recEl.checkpointNameInput.value || '').trim();
@@ -3713,7 +3923,10 @@
           return;
         }
         const nowStr = getNowTimeStr();
-        const insertAt = Math.min(recState.stops.length, recState.currentIndex + 1);
+        const cpPosEl = document.getElementById('checkpointPosSelect');
+        const posVal = cpPosEl ? cpPosEl.value : 'after';
+        const insertAt = posVal === 'before' ? recState.currentIndex : Math.min(recState.stops.length, recState.currentIndex + 1);
+        if (cpPosEl) cpPosEl.value = 'after';
         recState.stops.splice(insertAt, 0, {
           seq: '⏱',
           name,
@@ -3725,7 +3938,11 @@
           useParens: recEl.cpUseParensToggle.checked
         });
         recState.currentIndex = insertAt;
-        if (recEl.autoAdvanceIcToggle.checked) {
+        if (cpAutoClearToggle && cpAutoClearToggle.checked) {
+          recEl.checkpointNameInput.value = '';
+          hwState.icIdx = -1;
+          renderHighwayNavigator();
+        } else if (recEl.autoAdvanceIcToggle.checked && hwState.hwId) {
           const list = getOrderedInterchanges();
           if (hwState.icIdx < list.length - 1) {
             hwState.icIdx++;
@@ -3978,6 +4195,74 @@
         if (act) applyPaxAction(act);
         else { saveRecorderState(); renderRecorder(); }
       });
+      const promptInitMinusBtn = document.getElementById('promptInitMinusBtn');
+      const promptInitPlusBtn = document.getElementById('promptInitPlusBtn');
+      const promptInitInput = document.getElementById('promptInitInput');
+      const promptInitApplyBtn = document.getElementById('promptInitApplyBtn');
+      const promptFsBoardInput = document.getElementById('promptFsBoardInput');
+      const promptFsAlightInput = document.getElementById('promptFsAlightInput');
+      const promptFsTotalInput = document.getElementById('promptFsTotalInput');
+      const promptInitFsApplyBtn = document.getElementById('promptInitFsApplyBtn');
+
+      if (promptInitMinusBtn && promptInitInput) {
+        promptInitMinusBtn.addEventListener('click', () => {
+          const v = Math.max(0, (parseInt(promptInitInput.value, 10) || 0) - 1);
+          promptInitInput.value = v;
+        });
+      }
+      if (promptInitPlusBtn && promptInitInput) {
+        promptInitPlusBtn.addEventListener('click', () => {
+          const v = Math.max(0, (parseInt(promptInitInput.value, 10) || 0) + 1);
+          promptInitInput.value = v;
+        });
+      }
+      if (promptInitApplyBtn && promptInitInput) {
+        promptInitApplyBtn.addEventListener('click', () => {
+          recState.initialLoad = Math.max(0, parseInt(promptInitInput.value, 10) || 0);
+          recState.initialLoadConfirmed = true;
+          recEl.initLoadPromptModal.classList.add('hidden');
+          const act = pendingPaxAction;
+          pendingPaxAction = null;
+          if (act) applyPaxAction(act);
+          else { saveRecorderState(); renderRecorder(); }
+          showToast(`已設定上車前人數：${recState.initialLoad} 人`);
+        });
+      }
+      if (promptInitFsApplyBtn) {
+        promptInitFsApplyBtn.addEventListener('click', () => {
+          const b = Math.max(0, parseInt(promptFsBoardInput?.value, 10) || 0);
+          const a = Math.max(0, parseInt(promptFsAlightInput?.value, 10) || 0);
+          const rawTotal = (promptFsTotalInput?.value || '').trim();
+          if (rawTotal === '') {
+            showToast('請輸入「總」人數');
+            promptFsTotalInput?.focus();
+            return;
+          }
+          const t = Math.max(0, parseInt(rawTotal, 10) || 0);
+          const inferredInit = t - b + a;
+          if (inferredInit < 0) {
+            showToast('⚠ 計算結果小於 0，請檢查「上 / 下 / 總」人數');
+            return;
+          }
+          const cur = recState.stops[recState.currentIndex];
+          if (cur) {
+            cur.board = b;
+            cur.alight = a;
+            if (!cur.time) cur.time = getNowTimeStr();
+          }
+          recState.initialLoad = inferredInit;
+          recState.initialLoadConfirmed = true;
+          recState.startIndex = recState.currentIndex;
+          pendingPaxAction = null;
+          if (promptFsBoardInput) promptFsBoardInput.value = '';
+          if (promptFsAlightInput) promptFsAlightInput.value = '';
+          if (promptFsTotalInput) promptFsTotalInput.value = '';
+          recEl.initLoadPromptModal.classList.add('hidden');
+          saveRecorderState();
+          renderRecorder();
+          showToast(`已套用起站（上${b}‧下${a}‧總${t}），回推原本 ${inferredInit} 人`);
+        });
+      }
       recEl.promptInitCustomBtn.addEventListener('click', () => {
         recState.initialLoadConfirmed = true;
         recEl.initLoadPromptModal.classList.add('hidden');
@@ -4037,7 +4322,11 @@
       recEl.onlyRecordedToggle.addEventListener('change', () => {
         recState.onlyRecorded = recEl.onlyRecordedToggle.checked;
         saveRecorderState();
-        renderRecorder();
+        if (typeof diaryPreviewEntry !== 'undefined' && diaryPreviewEntry) {
+          openDiaryPreviewTable(diaryPreviewEntry, 'list');
+        } else {
+          renderRecorder();
+        }
       });
 
       recEl.recCommentInput.addEventListener('input', () => {
@@ -4091,6 +4380,70 @@
       el.citySelect.appendChild(interGroup);
       el.citySelect.appendChild(cityGroup);
       el.citySelect.value = 'Taipei';
+
+      const CITY_SHORT_MAP = {
+        InterCity: '公路客運',
+        Taipei: '臺北',
+        NewTaipei: '新北',
+        Keelung: '基隆',
+        Taoyuan: '桃園',
+        HsinchuCounty: '新竹縣',
+        Hsinchu: '新竹市',
+        MiaoliCounty: '苗栗',
+        Taichung: '臺中',
+        ChanghuaCounty: '彰化',
+        NantouCounty: '南投',
+        YunlinCounty: '雲林',
+        ChiayiCounty: '嘉義縣',
+        Chiayi: '嘉義市',
+        Tainan: '臺南',
+        Kaohsiung: '高雄',
+        PingtungCounty: '屏東',
+        YilanCounty: '宜蘭',
+        HualienCounty: '花蓮',
+        TaitungCounty: '臺東',
+        PenghuCounty: '澎湖',
+        KinmenCounty: '金門',
+        LienchiangCounty: '連江'
+      };
+      const cityChipGrid = document.getElementById('cityChipGrid');
+      const orderedCityCodes = [
+        'InterCity',
+        ...CITIES.filter(c => c.code !== 'InterCity').map(c => c.code)
+      ];
+      function syncCityChipsUI() {
+        if (!cityChipGrid) return;
+        const curVal = el.citySelect.value;
+        cityChipGrid.querySelectorAll('button[data-city-code]').forEach(btn => {
+          const active = btn.dataset.cityCode === curVal;
+          const isInter = btn.dataset.cityCode === 'InterCity';
+          btn.className = active
+            ? (isInter
+                ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white border border-teal-600 shadow-sm transition active:scale-95'
+                : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border border-sky-600 shadow-sm transition active:scale-95')
+            : (isInter
+                ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition active:scale-95'
+                : 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-sky-50 hover:text-sky-700 hover:border-sky-200 transition active:scale-95');
+        });
+      }
+      if (cityChipGrid) {
+        cityChipGrid.innerHTML = '';
+        orderedCityCodes.forEach(code => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.cityCode = code;
+          btn.textContent = CITY_SHORT_MAP[code] || CITY_MAP[code] || code;
+          btn.addEventListener('click', () => {
+            el.citySelect.value = code;
+            state.city = code;
+            syncCityChipsUI();
+            updateUrlPreview();
+          });
+          cityChipGrid.appendChild(btn);
+        });
+        syncCityChipsUI();
+      }
+      window.__syncCityChipsUI = syncCityChipsUI;
 
       // Restore saved credentials & history
       state.clientId = safeStorageGet('tdx_client_id') || '';
@@ -4441,6 +4794,8 @@
         comment: recState.comment || '',
         initialLoad: Number(recState.initialLoad) || 0,
         pttFormat: recState.pttFormat || 'classic',
+        isFeatured: !forceNew && !!recState.diaryEntryId && !!(diaryCache.find(e => e.id === recState.diaryEntryId)?.isFeatured),
+        isDeleted: false,
         recordedCount: stats.recordedCount,
         durationSec: stats.durationSec,
         totalBoard: stats.totalBoard,
@@ -4505,7 +4860,7 @@
       saveRecorderState();
     }
 
-    function openDiaryPreviewTable(entry) {
+    function openDiaryPreviewTable(entry, targetTab = 'list') {
       diaryPreviewEntry = entry;
       const stops = Array.isArray(entry.stops) ? entry.stops : [];
       const initLoad = Number(entry.initialLoad) || 0;
@@ -4546,30 +4901,72 @@
         recEl.recTableBody.appendChild(emptyTr);
       }
 
+      if (recEl.recCommentInput) {
+        recEl.recCommentInput.value = entry.comment || '';
+      }
       if (recEl.pttOutputTextarea) {
         recEl.pttOutputTextarea.value = entry.pttText || (typeof regeneratePttTextFromEntry === 'function' ? regeneratePttTextFromEntry(entry) : '');
       }
       if (typeof switchRecordsModalTab === 'function') {
-        switchRecordsModalTab('table');
+        switchRecordsModalTab(targetTab);
       }
       recEl.tableModal.classList.remove('hidden');
     }
 
+    function getDiaryCardSummary(entry) {
+      const stops = Array.isArray(entry.stops) ? entry.stops : [];
+      let load = Number(entry.initialLoad) || 0;
+      let maxLoad = load;
+      let firstTimed = null;
+      let lastTimed = null;
+
+      stops.forEach(s => {
+        const b = Number(s.board) || 0;
+        const a = Number(s.alight) || 0;
+        if (s.recalcLoad !== null && s.recalcLoad !== undefined && s.recalcLoad !== '') {
+          load = Number(s.recalcLoad) || 0;
+        } else {
+          load = load + b - a;
+        }
+        if (load > maxLoad) maxLoad = load;
+        const hasValidTime = (s.time && parseTimeToSec(s.time) !== null) || (s.departTime && parseTimeToSec(s.departTime) !== null);
+        if (hasValidTime) {
+          if (!firstTimed) firstTimed = s;
+          lastTimed = s;
+        }
+      });
+
+      const boardTime = firstTimed
+        ? ((firstTimed.departTime && parseTimeToSec(firstTimed.departTime) !== null) ? firstTimed.departTime.trim() : (firstTimed.time || '').trim())
+        : '';
+      const alightTime = lastTimed
+        ? ((lastTimed.time && parseTimeToSec(lastTimed.time) !== null) ? lastTimed.time.trim() : (lastTimed.departTime || '').trim())
+        : '';
+      const timeRangeText = (boardTime && alightTime)
+        ? `${boardTime} → ${alightTime}`
+        : (boardTime || alightTime || '');
+      return { maxLoad, boardTime, alightTime, timeRangeText };
+    }
+
+    let diaryFeaturedOnly = false;
+
     function renderDiary() {
       const monthVal = (recEl.diaryMonthFilter.value || '').trim();
       const q = (recEl.diarySearchInput.value || '').trim().toLowerCase();
+      const activeEntries = diaryCache.filter(e => !e.isDeleted);
 
-      const totalStopsAll = diaryCache.reduce((sum, e) => sum + (Number(e.recordedCount) || 0), 0);
-      const totalDurationSecAll = diaryCache.reduce((sum, e) => sum + (Number(e.durationSec) > 0 ? Number(e.durationSec) : 0), 0);
+      const totalStopsAll = activeEntries.reduce((sum, e) => sum + (Number(e.recordedCount) || 0), 0);
+      const totalDurationSecAll = activeEntries.reduce((sum, e) => sum + (Number(e.durationSec) > 0 ? Number(e.durationSec) : 0), 0);
       const totalHoursAll = Math.floor(totalDurationSecAll / 3600);
       const totalMinsAll = Math.floor((totalDurationSecAll % 3600) / 60);
-      recEl.diaryTotalCount.textContent = diaryCache.length;
+      recEl.diaryTotalCount.textContent = activeEntries.length;
       recEl.diaryTotalStops.textContent = totalStopsAll;
       if (recEl.diaryTotalDuration) {
         recEl.diaryTotalDuration.textContent = `${totalHoursAll} 小時 ${totalMinsAll} 分鐘`;
       }
 
-      const filtered = diaryCache.filter(e => {
+      const filtered = activeEntries.filter(e => {
+        if (diaryFeaturedOnly && !e.isFeatured) return false;
         if (monthVal && !(e.date || '').startsWith(monthVal)) return false;
         if (q) {
           const stopNames = Array.isArray(e.stops) ? e.stops.map(s => s.name || '').join(' ') : '';
@@ -4604,6 +5001,7 @@
         const durText = entry.durationSec != null ? formatDuration(entry.durationSec) : '—';
         const isActiveRecording = !!recState.isRecordingActive && !!recState.diaryEntryId && recState.diaryEntryId === entry.id;
         const isDelConfirm = pendingDeleteDiaryId === entry.id;
+        const cardSummary = getDiaryCardSummary(entry);
 
         card.innerHTML = `
           <div class="flex flex-wrap items-start justify-between gap-2">
@@ -4612,12 +5010,21 @@
               ${isActiveRecording ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-bold shrink-0">紀實中</span>' : ''}
               <span class="text-xs font-semibold text-slate-800">${escapeHtmlDiary(formatDateWithWeekday(entry.date))}${escapeHtmlDiary(dateSuffix)}</span>
             </div>
-            <div class="text-[11px] font-mono text-slate-500 shrink-0">${escapeHtmlDiary(durText)} · ${entry.recordedCount || 0}站 · +${entry.totalBoard || 0}/-${entry.totalAlight || 0}</div>
           </div>
-          ${entry.rideSpan ? `<p class="text-xs text-slate-700 font-medium">${escapeHtmlDiary(entry.rideSpan)}</p>` : ''}
+          ${(entry.rideSpan || cardSummary.timeRangeText) ? `<div class="flex flex-wrap items-center justify-between gap-2">
+            ${entry.rideSpan ? `<p class="text-xs text-slate-700 font-medium">${escapeHtmlDiary(entry.rideSpan)}</p>` : '<span></span>'}
+            ${cardSummary.timeRangeText ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px] font-semibold shrink-0">${escapeHtmlDiary(cardSummary.timeRangeText)}</span>` : ''}
+          </div>` : ''}
           ${metaParts ? `<p class="text-[11px] text-slate-500">${escapeHtmlDiary(metaParts)}</p>` : ''}
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${escapeHtmlDiary(durText)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${entry.recordedCount || 0}站</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">上${entry.totalBoard || 0}‧下${entry.totalAlight || 0}</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">車內最大人數${cardSummary.maxLoad}人</span>
+          </div>
           ${entry.comment ? `<p class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5 line-clamp-2">${escapeHtmlDiary(entry.comment)}</p>` : ''}
           <div class="flex flex-wrap items-center justify-end gap-1.5 pt-1 border-t border-slate-100">
+            <button type="button" data-diary-star="${escapeHtmlDiary(entry.id)}" title="${entry.isFeatured ? '取消精選' : '設為精選'}" class="px-2 py-1 rounded-lg border text-[11px] font-bold transition ${entry.isFeatured ? 'bg-amber-50 text-amber-500 border-amber-300' : 'bg-white text-slate-300 border-slate-200 hover:text-amber-500 hover:border-amber-200'}">${entry.isFeatured ? '★' : '☆'}</button>
             <button type="button" data-diary-view="${escapeHtmlDiary(entry.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition">查看 PTT</button>
             <button type="button" data-diary-resume="${escapeHtmlDiary(entry.id)}" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[11px] font-semibold transition">繼續紀實</button>
             <button type="button" data-diary-load="${escapeHtmlDiary(entry.id)}" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-semibold transition">載入編輯</button>
@@ -4712,6 +5119,24 @@
         });
       });
 
+      box.querySelectorAll('[data-diary-star]').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.diaryStar;
+          const entry = diaryCache.find(x => x.id === id);
+          if (!entry) return;
+          entry.isFeatured = !entry.isFeatured;
+          entry.savedAt = Date.now();
+          await diaryPut(entry);
+          await refreshDiaryCache();
+          renderDiary();
+          showToast(entry.isFeatured ? `已設為精選：${entry.routeName || entry.date}` : '已取消精選');
+          if (getCloudSyncUrl()) {
+            pushSingleTripToCloud(entry, { silent: true });
+          }
+        });
+      });
+
       box.querySelectorAll('[data-diary-del]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const id = btn.dataset.diaryDel;
@@ -4760,10 +5185,19 @@
             syncMetaInputs();
             renderRecorder();
           }
+          const deletedTarget = diaryCache.find(x => x.id === id);
+          if (deletedTarget && getCloudSyncUrl()) {
+            const softDelEntry = Object.assign({}, deletedTarget, {
+              isDeleted: true,
+              deletedAt: new Date().toISOString(),
+              savedAt: Date.now()
+            });
+            pushSingleTripToCloud(softDelEntry, { silent: true });
+          }
           await diaryDelete(id);
           await refreshDiaryCache();
           renderDiary();
-          showToast(wasActive ? '已刪除日記並清空目前紀實' : '已刪除該筆搭車日記');
+          showToast(wasActive ? '已刪除日記並清空目前紀實（試算表已註記刪除）' : '已刪除該筆搭車日記（試算表已註記刪除）');
         });
       });
     }
@@ -4831,12 +5265,48 @@
       refreshCloudStatusUI();
     }
     const GAS_TEMPLATE_CODE = `/** @OnlyCurrentDoc */
-// 紀實日記 Bus Times Diary 雲端同步公版腳本（試算表・最小權限版）
+// 紀實日記 Bus Times Diary 雲端同步公版腳本（試算表・最小權限版 v4）
 // 權限說明：僅存取綁定的「這一份」Google 試算表，碰不到雲端硬碟裡的其他檔案。
-// 儲存結構：1 趟紀實 = 1 列，自動省略重複的 pttText；若單趟超過 45,000 字元會自動往右切格。
+// 儲存結構：1 趟紀實 = 1 列，J 欄=精選、K 欄=已刪除（可直接用試算表篩選器篩選），L 欄起=完整JSON（自動切格）。
+// 舊版自動無損升級：若偵測到原本 J1 是「完整JSON」，會自動在 J 欄前插入兩欄並回填既有資料，不覆蓋原本資料。
 const SHEET_NAME = 'BusTimesDiary';
-const HEADERS = ['id', '日期', '路線', '業者', '車號', '區間', '票價', '天氣', '更新時間', '完整JSON'];
+const HEADERS = ['id', '日期', '路線', '業者', '車號', '區間', '票價', '天氣', '更新時間', '精選', '已刪除', '完整JSON'];
+const JSON_START_INDEX = 11; // 0-based -> 第 12 欄 (L 欄)
 const CHUNK_SIZE = 45000;
+
+function ensureSchema_(sheet) {
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+    return;
+  }
+  const j1 = String(sheet.getRange(1, 10).getValue() || '').trim();
+  if (j1 === '完整JSON') {
+    // 舊版 10 欄無損升級：在 J 欄前插入「精選」「已刪除」兩欄，原本 JSON 自動右移至 L 欄起
+    sheet.insertColumnsBefore(10, 2);
+    sheet.getRange(1, 10, 1, 2).setValues([['精選', '已刪除']]);
+    const lastRow = sheet.getLastRow();
+    const lastCol = sheet.getLastColumn();
+    if (lastRow >= 2 && lastCol >= 12) {
+      const rows = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
+      const flags = [];
+      for (let i = 0; i < rows.length; i++) {
+        const jsonParts = rows[i].slice(JSON_START_INDEX).filter(v => v !== '' && v !== null && v !== undefined);
+        let featuredText = '';
+        let deletedText = '';
+        if (jsonParts.length) {
+          try {
+            const obj = JSON.parse(jsonParts.join(''));
+            if (obj && obj.isFeatured) featuredText = '★精選';
+            if (obj && obj.isDeleted) deletedText = '已刪除';
+          } catch (_) {}
+        }
+        flags.push([featuredText, deletedText]);
+      }
+      sheet.getRange(2, 10, flags.length, 2).setValues(flags);
+    }
+  }
+}
 
 function getOrCreateSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -4845,9 +5315,8 @@ function getOrCreateSheet_() {
     sheet = ss.insertSheet(SHEET_NAME);
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
-  } else if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-    sheet.setFrozenRows(1);
+  } else {
+    ensureSchema_(sheet);
   }
   return sheet;
 }
@@ -4865,6 +5334,8 @@ function buildRow_(trip) {
   delete lean.pttText; // pttText 可由 stops 重算，省下約一半空間
   const chunks = splitChunks_(JSON.stringify(lean));
   const updated = trip.savedAt ? new Date(trip.savedAt).toISOString() : new Date().toISOString();
+  const featuredCol = trip.isFeatured ? '★精選' : '';
+  const deletedCol = trip.isDeleted ? '已刪除' : '';
   return [
     String(trip.id || ''),
     String(trip.date || ''),
@@ -4875,6 +5346,8 @@ function buildRow_(trip) {
     String(trip.fare || ''),
     String(trip.weather || ''),
     updated,
+    featuredCol,
+    deletedCol,
     ...chunks
   ];
 }
@@ -4920,18 +5393,24 @@ function doGet(e) {
     const lastRow = sheet.getLastRow();
     const lastCol = sheet.getLastColumn();
     const trips = [];
-    if (lastRow >= 2 && lastCol >= 10) {
+    if (lastRow >= 2 && lastCol >= 12) {
       const values = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
       for (let i = 0; i < values.length; i++) {
-        const jsonParts = values[i].slice(9).filter(v => v !== '' && v !== null && v !== undefined);
+        const jsonParts = values[i].slice(JSON_START_INDEX).filter(v => v !== '' && v !== null && v !== undefined);
         if (!jsonParts.length) continue;
         try {
           const obj = JSON.parse(jsonParts.join(''));
-          if (obj && obj.id && Array.isArray(obj.stops)) trips.push(obj);
+          if (obj && obj.id && Array.isArray(obj.stops)) {
+            const jVal = String(values[i][9] || '');
+            const kVal = String(values[i][10] || '');
+            if (jVal.includes('精選') || jVal.includes('★')) obj.isFeatured = true;
+            if (kVal.includes('刪除')) obj.isDeleted = true;
+            trips.push(obj);
+          }
         } catch (_) {}
       }
     }
-    return jsonOut_({ app: 'tdx_bus_diary', version: 3, count: trips.length, trips: trips });
+    return jsonOut_({ app: 'tdx_bus_diary', version: 4, count: trips.length, trips: trips });
   } catch (err) {
     return jsonOut_({ ok: false, error: String(err) });
   }
@@ -4950,9 +5429,23 @@ function doPost(e) {
       return jsonOut_({ ok: true, mode: 'single', id: parsed.trip.id, updatedAt: new Date().toISOString() });
     }
     if (action === 'delete' && parsed.id) {
-      const targetRow = rowMap[String(parsed.id).trim()];
-      if (targetRow) sheet.deleteRow(targetRow);
-      return jsonOut_({ ok: true, mode: 'delete', id: parsed.id });
+      const delId = String(parsed.id).trim();
+      const targetRow = rowMap[delId];
+      if (targetRow) {
+        const lastCol = sheet.getLastColumn();
+        if (lastCol >= 12) {
+          const vals = sheet.getRange(targetRow, 1, 1, lastCol).getValues()[0];
+          const jsonParts = vals.slice(JSON_START_INDEX).filter(v => v !== '' && v !== null && v !== undefined);
+          if (jsonParts.length) {
+            const obj = JSON.parse(jsonParts.join(''));
+            obj.isDeleted = true;
+            obj.deletedAt = new Date().toISOString();
+            obj.savedAt = Date.now();
+            upsertRow_(sheet, rowMap, obj);
+          }
+        }
+      }
+      return jsonOut_({ ok: true, mode: 'soft_delete', id: parsed.id });
     }
     if (Array.isArray(parsed.trips)) {
       parsed.trips.forEach(t => { if (t && t.id) upsertRow_(sheet, rowMap, t); });
@@ -5119,6 +5612,12 @@ function doPost(e) {
         for (const item of list) {
           if (!item || typeof item !== 'object' || !Array.isArray(item.stops)) continue;
           if (!item.id) continue;
+          if (item.isDeleted) {
+            if (existingIds.has(item.id)) {
+              await diaryDelete(item.id);
+            }
+            continue;
+          }
           if (!item.pttText) item.pttText = regeneratePttTextFromEntry(item);
           if (!existingIds.has(item.id)) {
             added++;
@@ -5164,9 +5663,25 @@ function doPost(e) {
       recEl.modeDiaryBtn.addEventListener('click', () => switchMainTab('diary'));
 
 
+      const diaryFeaturedFilterBtn = document.getElementById('diaryFeaturedFilterBtn');
+      if (diaryFeaturedFilterBtn) {
+        diaryFeaturedFilterBtn.addEventListener('click', () => {
+          diaryFeaturedOnly = !diaryFeaturedOnly;
+          diaryFeaturedFilterBtn.textContent = diaryFeaturedOnly ? '★ 只看精選' : '☆ 只看精選';
+          diaryFeaturedFilterBtn.className = diaryFeaturedOnly
+            ? 'w-full h-9 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 text-xs font-bold transition'
+            : 'w-full h-9 rounded-xl bg-white hover:bg-amber-50 text-slate-600 border border-slate-300 text-xs font-semibold transition';
+          renderDiary();
+        });
+      }
       recEl.diaryMonthFilter.addEventListener('change', renderDiary);
       recEl.diarySearchInput.addEventListener('input', renderDiary);
       recEl.clearDiaryFilterBtn.addEventListener('click', () => {
+        diaryFeaturedOnly = false;
+        if (diaryFeaturedFilterBtn) {
+          diaryFeaturedFilterBtn.textContent = '☆ 只看精選';
+          diaryFeaturedFilterBtn.className = 'w-full h-9 rounded-xl bg-white hover:bg-amber-50 text-slate-600 border border-slate-300 text-xs font-semibold transition';
+        }
         recEl.diaryMonthFilter.value = '';
         recEl.diarySearchInput.value = '';
         renderDiary();
