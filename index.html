@@ -5081,6 +5081,19 @@
       if (recEl.pttOutputTextarea) {
         recEl.pttOutputTextarea.value = entry.pttText || (typeof regeneratePttTextFromEntry === 'function' ? regeneratePttTextFromEntry(entry) : '');
       }
+      if (recEl.exportMissingMetaWarn && recEl.exportMissingMetaText) {
+        const previewMissing = [];
+        if (!(entry.operator || '').trim()) previewMissing.push('業者');
+        if (!(entry.plate || '').trim()) previewMissing.push('車號');
+        if (!(entry.fare || '').trim()) previewMissing.push('票價');
+        if (!(entry.weather || '').trim()) previewMissing.push('天氣');
+        if (previewMissing.length > 0) {
+          recEl.exportMissingMetaWarn.classList.remove('hidden');
+          recEl.exportMissingMetaText.textContent = `⚠ 基本資料尚未填寫：${previewMissing.join('、')}`;
+        } else {
+          recEl.exportMissingMetaWarn.classList.add('hidden');
+        }
+      }
       if (typeof switchRecordsModalTab === 'function') {
         switchRecordsModalTab(targetTab);
       }
